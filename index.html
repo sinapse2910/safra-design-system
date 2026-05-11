@@ -1410,6 +1410,277 @@
       margin-top: 0.5rem;
     }
 
+    /* --- COMPONENTE: Date Picker (Campos de data) --- */
+    .safra-date-input {
+      width: min(100%, 24rem);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid var(--border-default);
+      border-radius: 0.8rem;
+      background: var(--bg-page);
+      padding: 0 0.45rem 0 0.95rem;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .safra-date-input:focus-within {
+      border-color: var(--safra-primary);
+      box-shadow: 0 0 0 0.25rem rgba(0, 125, 204, 0.16);
+    }
+
+    .safra-date-input input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--text-primary);
+      padding: 0.8rem 0;
+      font: inherit;
+    }
+
+    .safra-date-input input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .calendar-icon-btn {
+      width: 2.1rem;
+      height: 2.1rem;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 0.55rem;
+      background: transparent;
+      color: var(--text-tertiary);
+      cursor: pointer;
+      transition: background var(--transition-fast), color var(--transition-fast);
+      flex: 0 0 auto;
+    }
+
+    .calendar-icon-btn:hover {
+      background: rgba(0, 125, 204, 0.14);
+      color: var(--safra-primary-light);
+    }
+
+    .date-fields-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      width: min(100%, 32rem);
+      margin-bottom: 1.25rem;
+    }
+
+    .date-fields-row.single {
+      grid-template-columns: 1fr;
+    }
+
+    .safra-date-popover {
+      display: flex;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0.5rem 0 1rem;
+      background: var(--bg-shell);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
+      overflow: hidden;
+    }
+
+    [data-theme="light"] .safra-date-popover {
+      box-shadow: 0 18px 48px rgba(1, 35, 56, 0.16);
+    }
+
+    .date-presets {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      padding: 0.85rem;
+      border-right: 1px solid var(--border-subtle);
+      background: rgba(0, 125, 204, 0.05);
+      min-width: 11rem;
+    }
+
+    [data-theme="light"] .date-presets {
+      background: rgba(0, 125, 204, 0.06);
+    }
+
+    .date-preset {
+      text-align: left;
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 0.55rem 0.75rem;
+      border-radius: 0.55rem;
+      font: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background var(--transition-fast), color var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .date-preset:hover {
+      background: rgba(0, 125, 204, 0.12);
+      color: var(--text-primary);
+    }
+
+    .date-preset.active {
+      background: rgba(0, 125, 204, 0.20);
+      color: var(--safra-primary-light);
+      font-weight: 700;
+    }
+
+    [data-theme="light"] .date-preset.active {
+      color: var(--safra-primary-dark);
+    }
+
+    .date-calendar {
+      padding: 1rem 1.1rem;
+      min-width: 18.5rem;
+    }
+
+    .calendar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.85rem;
+    }
+
+    .calendar-month {
+      color: var(--text-primary);
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-transform: capitalize;
+    }
+
+    .calendar-nav {
+      display: flex;
+      gap: 0.3rem;
+    }
+
+    .calendar-nav-btn {
+      width: 1.85rem;
+      height: 1.85rem;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border-default);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border-radius: 0.5rem;
+      cursor: pointer;
+      transition: border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .calendar-nav-btn:hover {
+      border-color: rgba(0, 145, 235, 0.42);
+      color: var(--safra-primary-light);
+    }
+
+    .calendar-weekdays,
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.15rem;
+    }
+
+    .calendar-weekdays {
+      margin-bottom: 0.25rem;
+    }
+
+    .calendar-weekday {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.3rem 0;
+    }
+
+    .calendar-day {
+      width: 2.1rem;
+      height: 2.1rem;
+      display: grid;
+      place-items: center;
+      border: 1px solid transparent;
+      border-radius: 0.45rem;
+      background: transparent;
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: background var(--transition-fast), color var(--transition-fast);
+    }
+
+    .calendar-day:hover {
+      background: rgba(0, 125, 204, 0.18);
+      color: var(--text-primary);
+    }
+
+    .calendar-day.outside {
+      color: var(--text-muted);
+      opacity: 0.45;
+    }
+
+    .calendar-day.today {
+      border-color: var(--safra-primary-light);
+      font-weight: 800;
+    }
+
+    .calendar-day.in-range {
+      background: rgba(0, 125, 204, 0.20);
+      color: var(--text-primary);
+      border-radius: 0;
+    }
+
+    .calendar-day.selected,
+    .calendar-day.range-start,
+    .calendar-day.range-end {
+      background: var(--safra-primary);
+      color: #ffffff;
+      font-weight: 700;
+      border-color: transparent;
+    }
+
+    .calendar-day.range-start {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    .calendar-day.range-end {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+
+    .calendar-footer {
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--text-tertiary);
+    }
+
+    .calendar-footer b {
+      color: var(--text-primary);
+      font-weight: 800;
+    }
+
+    @media (max-width: 700px) {
+      .safra-date-popover { flex-direction: column; }
+      .date-presets {
+        flex-direction: row;
+        flex-wrap: wrap;
+        border-right: 0;
+        border-bottom: 1px solid var(--border-subtle);
+        min-width: 0;
+      }
+      .date-fields-row { grid-template-columns: 1fr; }
+    }
+
   </style>
 </head>
 
@@ -1430,6 +1701,9 @@
     <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2 1.7 5.3L19 9l-5.3 1.7L12 16l-1.7-5.3L5 9l5.3-1.7L12 2Zm7 10 1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3ZM5 14l.8 2.2L8 17l-2.2.8L5 20l-.8-2.2L2 17l2.2-.8L5 14Z"/></symbol>
     <symbol id="i-chevron-down" viewBox="0 0 24 24"><path fill="currentColor" d="M7.3 9.3a1 1 0 0 1 1.4 0L12 12.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path fill="currentColor" d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1V3a1 1 0 0 1 1-1Zm12 7H5v10h14V9Zm0-3H5v1h14V6Z"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path fill="currentColor" d="M14.7 16.7a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4l4-4a1 1 0 1 1 1.4 1.4L11.4 12l3.3 3.3a1 1 0 0 1 0 1.4Z"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path fill="currentColor" d="M9.3 7.3a1 1 0 0 1 1.4 0l4 4a1 1 0 0 1 0 1.4l-4 4a1 1 0 1 1-1.4-1.4L12.6 12 9.3 8.7a1 1 0 0 1 0-1.4Z"/></symbol>
   </svg>
 
   <header class="doc-topbar">
@@ -1942,7 +2216,12 @@
 
               <div>
                 <label for="data-inicial" class="sample-label" style="display:block; margin-top:0;">Data inicial</label>
-                <input id="data-inicial" class="input-demo" value="19/02/2025" />
+                <div class="safra-date-input">
+                  <input id="data-inicial" value="19/02/2025" placeholder="DD/MM/AAAA" inputmode="numeric" />
+                  <button class="calendar-icon-btn" type="button" aria-label="Abrir calendário">
+                    <svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg>
+                  </button>
+                </div>
               </div>
 
               <div>
@@ -1970,7 +2249,272 @@
             </div>
 
             <div class="callout" style="margin-top: 2rem;">
-              <strong>Obrigatório:</strong> Label visível, foco destacado, máscara para dados formatados (datas sempre em <code>DD/MM/AAAA</code>). O Switch (Toggle) deve ser usado para ações que mudam o estado do sistema instantaneamente.
+              <strong>Obrigatório:</strong> Label visível, foco destacado e máscara para dados formatados. Campos de data têm regras próprias detalhadas em <a href="#campos-data">11.3.1 · Campos de data</a>. O Switch (Toggle) deve ser usado para ações que mudam o estado do sistema instantaneamente.
+            </div>
+          </div>
+
+          <div class="subsection" id="campos-data">
+            <h3>11.3.1 Campos de data</h3>
+            <p>Toda data num sistema Safra é editável por digitação <strong>e</strong> por calendário. O usuário escolhe — digitar é mais rápido para quem sabe a data exata; o calendário é mais seguro para datas relativas ("a semana passada"). Não use <code>&lt;input type="date"&gt;</code> nativo: a UI varia entre navegadores, quebra a identidade dark-first e não suporta range nem presets.</p>
+
+            <div class="sample-label">Estado fechado · Campo único</div>
+            <div class="date-fields-row single">
+              <div class="safra-date-input">
+                <input value="19/02/2025" placeholder="DD/MM/AAAA" aria-label="Data" inputmode="numeric" />
+                <button class="calendar-icon-btn" type="button" aria-label="Abrir calendário">
+                  <svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="sample-label">Estado fechado · Date range</div>
+            <div class="date-fields-row">
+              <div class="safra-date-input">
+                <input value="19/02/2025" placeholder="Início" aria-label="Data inicial" inputmode="numeric" />
+                <button class="calendar-icon-btn" type="button" aria-label="Abrir calendário">
+                  <svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg>
+                </button>
+              </div>
+              <div class="safra-date-input">
+                <input value="28/02/2025" placeholder="Fim" aria-label="Data final" inputmode="numeric" />
+                <button class="calendar-icon-btn" type="button" aria-label="Abrir calendário">
+                  <svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="sample-label">Estado aberto · Popover com presets (range)</div>
+            <div class="demo-scroll">
+              <div class="safra-date-popover">
+                <div class="date-presets" role="list" aria-label="Períodos pré-definidos">
+                  <button class="date-preset" type="button">Hoje</button>
+                  <button class="date-preset" type="button">Ontem</button>
+                  <button class="date-preset" type="button">Últimos 7 dias</button>
+                  <button class="date-preset" type="button">Últimos 30 dias</button>
+                  <button class="date-preset" type="button">Este mês</button>
+                  <button class="date-preset" type="button">Mês passado</button>
+                  <button class="date-preset" type="button">Últimos 90 dias</button>
+                  <button class="date-preset active" type="button">Personalizado</button>
+                </div>
+
+                <div class="date-calendar">
+                  <div class="calendar-header">
+                    <span class="calendar-month">Fevereiro 2025</span>
+                    <div class="calendar-nav">
+                      <button class="calendar-nav-btn" type="button" aria-label="Mês anterior">
+                        <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
+                      </button>
+                      <button class="calendar-nav-btn" type="button" aria-label="Próximo mês">
+                        <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="calendar-weekdays" aria-hidden="true">
+                    <span class="calendar-weekday">D</span>
+                    <span class="calendar-weekday">S</span>
+                    <span class="calendar-weekday">T</span>
+                    <span class="calendar-weekday">Q</span>
+                    <span class="calendar-weekday">Q</span>
+                    <span class="calendar-weekday">S</span>
+                    <span class="calendar-weekday">S</span>
+                  </div>
+
+                  <div class="calendar-grid" role="grid">
+                    <button class="calendar-day outside" type="button">26</button>
+                    <button class="calendar-day outside" type="button">27</button>
+                    <button class="calendar-day outside" type="button">28</button>
+                    <button class="calendar-day outside" type="button">29</button>
+                    <button class="calendar-day outside" type="button">30</button>
+                    <button class="calendar-day outside" type="button">31</button>
+                    <button class="calendar-day" type="button">1</button>
+
+                    <button class="calendar-day" type="button">2</button>
+                    <button class="calendar-day" type="button">3</button>
+                    <button class="calendar-day" type="button">4</button>
+                    <button class="calendar-day" type="button">5</button>
+                    <button class="calendar-day" type="button">6</button>
+                    <button class="calendar-day" type="button">7</button>
+                    <button class="calendar-day" type="button">8</button>
+
+                    <button class="calendar-day" type="button">9</button>
+                    <button class="calendar-day" type="button">10</button>
+                    <button class="calendar-day" type="button">11</button>
+                    <button class="calendar-day" type="button">12</button>
+                    <button class="calendar-day" type="button">13</button>
+                    <button class="calendar-day" type="button">14</button>
+                    <button class="calendar-day" type="button">15</button>
+
+                    <button class="calendar-day" type="button">16</button>
+                    <button class="calendar-day" type="button">17</button>
+                    <button class="calendar-day" type="button">18</button>
+                    <button class="calendar-day range-start" type="button" aria-label="19 de fevereiro, início do intervalo">19</button>
+                    <button class="calendar-day in-range" type="button">20</button>
+                    <button class="calendar-day in-range" type="button">21</button>
+                    <button class="calendar-day in-range" type="button">22</button>
+
+                    <button class="calendar-day in-range" type="button">23</button>
+                    <button class="calendar-day in-range" type="button">24</button>
+                    <button class="calendar-day in-range today" type="button" aria-label="25 de fevereiro, hoje">25</button>
+                    <button class="calendar-day in-range" type="button">26</button>
+                    <button class="calendar-day in-range" type="button">27</button>
+                    <button class="calendar-day range-end" type="button" aria-label="28 de fevereiro, fim do intervalo">28</button>
+                    <button class="calendar-day outside" type="button">1</button>
+                  </div>
+
+                  <div class="calendar-footer">
+                    <span>19/02/2025 → 28/02/2025</span>
+                    <span>Selecionado: <b>10 dias</b></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection" style="margin-top: 1.5rem;">
+              <h4 style="margin: 0 0 0.65rem; color: var(--text-primary);">Anatomia</h4>
+              <div class="anatomy">
+                <div class="anatomy-card"><b>Input com máscara</b><span>Aceita digitação direta em <code>DD/MM/AAAA</code></span></div>
+                <div class="anatomy-card"><b>Ícone de calendário</b><span>Abre o popover. Sempre com <code>aria-label</code></span></div>
+                <div class="anatomy-card"><b>Popover do calendário</b><span>Mês atual, navegação por seta, hoje em destaque</span></div>
+                <div class="anatomy-card"><b>Presets laterais</b><span>Encurtam o trabalho nas datas mais comuns em dashboards</span></div>
+                <div class="anatomy-card"><b>Range visual</b><span>Início e fim sólidos · dias do intervalo translúcidos</span></div>
+                <div class="anatomy-card"><b>Rodapé contextual</b><span>Confirma o intervalo e mostra a contagem de dias</span></div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <h4 style="margin: 0 0 0.65rem; color: var(--text-primary);">Presets oficiais (date range)</h4>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Preset</th><th>Cálculo</th><th>Quando aparece</th></tr></thead>
+                  <tbody>
+                    <tr><td>Hoje</td><td><code>from: hoje · to: hoje</code></td><td>Sempre</td></tr>
+                    <tr><td>Ontem</td><td><code>from: hoje − 1 · to: hoje − 1</code></td><td>Sempre</td></tr>
+                    <tr><td>Últimos 7 dias</td><td><code>from: hoje − 6 · to: hoje</code></td><td>Sempre (default em dashboards)</td></tr>
+                    <tr><td>Últimos 30 dias</td><td><code>from: hoje − 29 · to: hoje</code></td><td>Sempre</td></tr>
+                    <tr><td>Este mês</td><td><code>from: 1º do mês · to: hoje</code></td><td>Sempre</td></tr>
+                    <tr><td>Mês passado</td><td>1º ao último dia do mês anterior</td><td>Sempre</td></tr>
+                    <tr><td>Últimos 90 dias</td><td><code>from: hoje − 89 · to: hoje</code></td><td>Séries longas e análises de tendência</td></tr>
+                    <tr><td>Personalizado</td><td>Seleção livre no calendário</td><td>Último item da lista</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <h4 style="margin: 0 0 0.65rem; color: var(--text-primary);">Regras de comportamento</h4>
+              <ul>
+                <li>Input e calendário ficam <strong>sincronizados</strong>: digitar uma data válida marca no calendário; clicar no calendário preenche o input.</li>
+                <li>Datas inválidas (ex.: <code>31/02/2025</code>) não bloqueiam — mostram erro inline e mantêm o foco no campo.</li>
+                <li>Dia selecionado em <strong>azul Safra sólido</strong>; hoje com <strong>anel azul</strong>; dias fora do mês atual em opacidade reduzida.</li>
+                <li>Em range, primeiro clique define o início, segundo clique define o fim. Se o usuário inverter a ordem, a interface corrige automaticamente.</li>
+                <li><kbd>Esc</kbd> fecha o popover · <kbd>Tab</kbd> avança · setas navegam dentro do calendário · <kbd>Enter</kbd> seleciona.</li>
+                <li>Locale fixo <code>pt-BR</code>: meses por extenso ("Fevereiro", não "Feb"), semana começando no <strong>domingo</strong>.</li>
+                <li>Em range, o rodapé mostra a contagem total de dias selecionados.</li>
+                <li>O popover fecha automaticamente quando o range fica completo (início + fim definidos).</li>
+              </ul>
+            </div>
+
+            <div class="subsection">
+              <h4 style="margin: 0 0 0.65rem; color: var(--text-primary);">Microcopy</h4>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Situação</th><th>Texto</th></tr></thead>
+                  <tbody>
+                    <tr><td>Placeholder (campo único)</td><td><code>DD/MM/AAAA</code></td></tr>
+                    <tr><td>Placeholder (range)</td><td><code>Início</code> · <code>Fim</code></td></tr>
+                    <tr><td>Data inválida</td><td><code>Data inválida. Use o formato DD/MM/AAAA.</code></td></tr>
+                    <tr><td>Range invertido</td><td><code>A data final precisa ser igual ou posterior à inicial.</code></td></tr>
+                    <tr><td>Fora do permitido</td><td><code>Selecione uma data entre 01/01/2020 e hoje.</code></td></tr>
+                    <tr><td>Rodapé do popover</td><td><code>Selecionado: X dias</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <h4 style="margin: 0 0 0.65rem; color: var(--text-primary);">Implementação</h4>
+              <p>Use <code>react-day-picker</code> (ou o Date Picker do shadcn/ui, que o encapsula) + <code>date-fns</code> com locale <code>pt-BR</code>. Stack já presente na seção 17.</p>
+
+<pre><code>// SafraDateField · campo único com calendário e máscara
+import { DayPicker } from "react-day-picker";
+import { format, parse, isValid } from "date-fns";
+import { ptBR } from "date-fns/locale";
+import { Calendar } from "lucide-react";
+import { useState } from "react";
+import "react-day-picker/style.css";
+
+export function SafraDateField({ value, onChange, label, id }) {
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState(value ? format(value, "dd/MM/yyyy") : "");
+
+  function handleType(e) {
+    setText(e.target.value);
+    const parsed = parse(e.target.value, "dd/MM/yyyy", new Date());
+    if (isValid(parsed)) onChange(parsed);
+  }
+
+  function handlePick(date) {
+    onChange(date);
+    setText(format(date, "dd/MM/yyyy"));
+    setOpen(false);
+  }
+
+  return (
+    &lt;div className="safra-date-field"&gt;
+      &lt;label htmlFor={id} className="sample-label"&gt;{label}&lt;/label&gt;
+      &lt;div className="safra-date-input"&gt;
+        &lt;input
+          id={id}
+          value={text}
+          onChange={handleType}
+          placeholder="DD/MM/AAAA"
+          inputMode="numeric"
+        /&gt;
+        &lt;button
+          type="button"
+          className="calendar-icon-btn"
+          onClick={() =&gt; setOpen(o =&gt; !o)}
+          aria-label="Abrir calendário"
+        &gt;
+          &lt;Calendar size={16} /&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
+
+      {open &amp;&amp; (
+        &lt;div className="safra-date-popover"&gt;
+          &lt;DayPicker
+            mode="single"
+            locale={ptBR}
+            selected={value}
+            onSelect={handlePick}
+            weekStartsOn={0}
+          /&gt;
+        &lt;/div&gt;
+      )}
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+<pre><code>// Presets oficiais para date range
+import { subDays, startOfMonth, endOfMonth, subMonths } from "date-fns";
+
+export const datePresets = (today = new Date()) =&gt; [
+  { label: "Hoje",            range: { from: today, to: today } },
+  { label: "Ontem",           range: { from: subDays(today, 1), to: subDays(today, 1) } },
+  { label: "Últimos 7 dias",  range: { from: subDays(today, 6),  to: today } },
+  { label: "Últimos 30 dias", range: { from: subDays(today, 29), to: today } },
+  { label: "Este mês",        range: { from: startOfMonth(today), to: today } },
+  { label: "Mês passado",     range: {
+      from: startOfMonth(subMonths(today, 1)),
+      to:   endOfMonth(subMonths(today, 1)),
+  }},
+  { label: "Últimos 90 dias", range: { from: subDays(today, 89), to: today } },
+];</code></pre>
+            </div>
+
+            <div class="callout">
+              <strong>Quando usar campo único × range:</strong> Use <strong>range</strong> em dashboards, relatórios e qualquer análise de período. Use <strong>campo único</strong> em formulários transacionais (data de nascimento, vencimento, agendamento). Nunca use <code>&lt;input type="date"&gt;</code> nativo.
             </div>
           </div>
 
