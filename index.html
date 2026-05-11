@@ -1276,6 +1276,140 @@
       color: #dbeafe;
     }
 
+    /* --- COMPONENTE: Padrão de Autenticação (Login) --- */
+    .login-stage {
+      display: grid;
+      place-items: center;
+      gap: 1.5rem;
+      padding: 3rem 1.5rem 2rem;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(180deg, #f6f8fb, #e4ecf3);
+      border: 1px solid rgba(1, 35, 56, 0.10);
+      margin: 1rem 0;
+    }
+
+    [data-theme="light"] .login-stage {
+      background: linear-gradient(180deg, #eef3f8, #dce6ef);
+    }
+
+    .login-card {
+      width: min(100%, 22.5rem);
+      background: #ffffff;
+      border-radius: 1.4rem;
+      padding: 0 2rem 1.8rem;
+      box-shadow: 0 18px 48px rgba(1, 35, 56, 0.12);
+      text-align: center;
+      border: 1px solid rgba(1, 35, 56, 0.06);
+      position: relative;
+      margin-top: 2.5rem;
+    }
+
+    .login-badge {
+      width: 5rem;
+      height: 5rem;
+      margin: -2.5rem auto 1rem;
+      border-radius: 50%;
+      background: var(--safra-primary);
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 5px solid #ffffff;
+      box-shadow: 0 8px 24px rgba(0, 125, 204, 0.32);
+      overflow: hidden;
+    }
+
+    .login-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .login-title {
+      color: #06131f;
+      font-size: 1.75rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      margin: 0 0 0.45rem;
+    }
+
+    .login-title strong { color: #06131f; font-weight: 900; }
+    .login-title span {
+      color: var(--safra-primary);
+      font-weight: 500;
+    }
+
+    .login-subtitle {
+      color: #94a3b8;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      margin-bottom: 1.7rem;
+    }
+
+    .login-google-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      background: var(--safra-primary);
+      color: #ffffff;
+      border: 0;
+      border-radius: 0.85rem;
+      padding: 0.95rem 1rem;
+      font: inherit;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 125, 204, 0.28);
+      transition: transform var(--transition-default), background var(--transition-default);
+    }
+
+    .login-google-btn:hover {
+      background: var(--safra-primary-light);
+      transform: translateY(-1px);
+    }
+
+    .google-g-icon {
+      display: grid;
+      place-items: center;
+      width: 1.65rem;
+      height: 1.65rem;
+      border-radius: 50%;
+      background: #ffffff;
+      flex: 0 0 auto;
+    }
+
+    .google-g-icon svg {
+      width: 1.05rem;
+      height: 1.05rem;
+      display: block;
+    }
+
+    .login-helper {
+      margin: 1.4rem 0 0;
+      color: #94a3b8;
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+
+    .login-helper strong {
+      display: inline-block;
+      margin-top: 0.2rem;
+      color: #334155;
+      font-weight: 700;
+    }
+
+    .login-footer {
+      color: #94a3b8;
+      font-size: 0.78rem;
+      letter-spacing: 0.02em;
+      margin-top: 0.5rem;
+    }
+
   </style>
 </head>
 
@@ -1295,6 +1429,7 @@
     <symbol id="i-check" viewBox="0 0 24 24"><path fill="currentColor" d="M9.2 16.6 4.9 12.3a1 1 0 0 1 1.4-1.4l2.9 2.9 8.5-8.5a1 1 0 1 1 1.4 1.4l-9.2 9.2a1 1 0 0 1-1.4 0Z"/></symbol>
     <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2 1.7 5.3L19 9l-5.3 1.7L12 16l-1.7-5.3L5 9l5.3-1.7L12 2Zm7 10 1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3ZM5 14l.8 2.2L8 17l-2.2.8L5 20l-.8-2.2L2 17l2.2-.8L5 14Z"/></symbol>
     <symbol id="i-chevron-down" viewBox="0 0 24 24"><path fill="currentColor" d="M7.3 9.3a1 1 0 0 1 1.4 0L12 12.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z"/></symbol>
   </svg>
 
   <header class="doc-topbar">
@@ -1322,7 +1457,7 @@
     </div>
   </header>
 
-  <!-- TOC auditado automaticamente: 21 seções, IDs únicos, numeração 1-21 alinhada com o menu. -->
+  <!-- TOC auditado automaticamente: 22 seções, IDs únicos, numeração 1-22 alinhada com o menu. -->
   <div class="layout">
     <aside class="sidebar" aria-label="Navegação do documento">
       <strong>Navegação</strong>
@@ -1346,8 +1481,9 @@
         <a href="#implementacao">17. Implementação</a>
         <a href="#ia">18. Padrões para IA e Copilotos</a>
         <a href="#range">19. Padrão SafraRange</a>
-        <a href="#checklist">20. Checklist de Qualidade</a>
-        <a href="#governanca">21. Governança</a>
+        <a href="#login">20. Padrão de Autenticação (Login)</a>
+        <a href="#checklist">21. Checklist de Qualidade</a>
+        <a href="#governanca">22. Governança</a>
       </nav>
     </aside>
 
@@ -2069,9 +2205,193 @@ npm install date-fns @tanstack/react-query @tanstack/react-table</code></pre>
         </div>
       </section>
 
-      <section class="section" id="checklist">
+      <!-- ================================================== -->
+      <!-- NOVA SEÇÃO 20 · PADRÃO DE AUTENTICAÇÃO (LOGIN)     -->
+      <!-- ================================================== -->
+      <section class="section" id="login">
         <div class="section-head">
           <span class="section-number">20</span>
+          <h2>Padrão de Autenticação (Login)</h2>
+          <p>Toda autenticação Safra é centralizada no Google Workspace. Nenhum sistema implementa login próprio, senha local ou cadastro paralelo — o acesso é sempre via Google OAuth 2.0, restrito ao domínio corporativo.</p>
+        </div>
+        <div class="section-body">
+
+          <div class="callout">
+            <strong>Regra inegociável:</strong> usuário e senha próprios estão proibidos em qualquer sistema Safra. Toda tela de login utiliza este layout, este botão e este fluxo. Sem exceção.
+          </div>
+
+          <!-- LAYOUT OFICIAL -->
+          <div class="sample-label">Layout oficial · Tela de Login Safra</div>
+          <div class="login-stage" role="img" aria-label="Prévia da tela de login oficial Safra">
+            <div class="login-card">
+              <div class="login-badge">
+                <img src="https://static.wixstatic.com/media/f3953e_b140df0445644562b9b1ad1018dd57f4~mv2.png" alt="" />
+              </div>
+              <div class="login-title">
+                <strong>Safra</strong><span>Hub</span>
+              </div>
+              <div class="login-subtitle">PORTAL CORPORATIVO</div>
+              <button class="login-google-btn" type="button">
+                <span class="google-g-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                    <path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/>
+                    <path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/>
+                    <path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/>
+                    <path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/>
+                  </svg>
+                </span>
+                <span>Entrar com Google</span>
+              </button>
+              <p class="login-helper">
+                Acesso restrito a colaboradores.<br>
+                Utilize seu e-mail corporativo<br>
+                <strong>@safrairrigacao.com.br</strong>
+              </p>
+            </div>
+            <div class="login-footer">© 2025 Safra Irrigação · Tecnologia e Inovação</div>
+          </div>
+
+          <!-- 20.1 ANATOMIA -->
+          <div class="subsection">
+            <h3>20.1 Anatomia da tela</h3>
+            <div class="anatomy">
+              <div class="anatomy-card">
+                <b>Brand mark</b>
+                <span>Círculo azul Safra com a logo branca, sobreposto à borda superior do card</span>
+              </div>
+              <div class="anatomy-card">
+                <b>Identidade do sistema</b>
+                <span>Nome em duas cores: parte fixa em preto + parte funcional em azul Safra</span>
+              </div>
+              <div class="anatomy-card">
+                <b>Contexto</b>
+                <span>Subtítulo curto em maiúsculas: "PORTAL CORPORATIVO", "CENTRAL DE SISTEMAS" etc.</span>
+              </div>
+              <div class="anatomy-card">
+                <b>Ação única</b>
+                <span>Botão azul largo "Entrar com Google" — único caminho de entrada</span>
+              </div>
+              <div class="anatomy-card">
+                <b>Domínio aceito</b>
+                <span>Texto de apoio reforçando o e-mail corporativo (<code>@safrairrigacao.com.br</code>)</span>
+              </div>
+              <div class="anatomy-card">
+                <b>Rodapé</b>
+                <span>Crédito discreto: ano · empresa · área (Tecnologia e Inovação)</span>
+              </div>
+            </div>
+
+            <div class="callout" style="margin-top: 1.25rem;">
+              <strong>Proibido na tela de login:</strong> "Esqueci a senha", "Criar conta", login com Microsoft/Facebook/Apple, campos de e-mail ou senha visíveis, captcha customizado. A simplicidade é a regra.
+            </div>
+          </div>
+
+          <!-- 20.2 MICROCOPY -->
+          <div class="subsection">
+            <h3>20.2 Microcopy oficial</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Elemento</th><th>Texto padrão</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Subtítulo</td><td>Maiúsculas, curto. Ex.: <code>PORTAL CORPORATIVO</code>, <code>CENTRAL DE SISTEMAS</code>, <code>PAINEL COMERCIAL</code></td></tr>
+                  <tr><td>Botão de login</td><td><code>Entrar com Google</code></td></tr>
+                  <tr><td>Texto de apoio</td><td><code>Acesso restrito a colaboradores. Utilize seu e-mail corporativo @safrairrigacao.com.br</code></td></tr>
+                  <tr><td>Erro de domínio</td><td><code>Esse e-mail não pertence ao domínio @safrairrigacao.com.br. Use sua conta corporativa para continuar.</code></td></tr>
+                  <tr><td>Erro genérico</td><td><code>Não foi possível concluir o login. Tente novamente em instantes.</code></td></tr>
+                  <tr><td>Sessão expirada</td><td><code>Sua sessão expirou por inatividade. Entre novamente para continuar.</code></td></tr>
+                  <tr><td>Rodapé</td><td><code>© 2025 Safra Irrigação · Tecnologia e Inovação</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 20.3 IMPLEMENTAÇÃO BACKEND -->
+          <div class="subsection">
+            <h3>20.3 Implementação · Backend</h3>
+            <p>Como a Safra opera em <strong>Google Workspace</strong>, todo sistema usa Google OAuth 2.0 como provedor único de identidade. O desenvolvedor backend é responsável por configurar, validar o token e proteger o domínio corporativo.</p>
+
+            <ol>
+              <li>
+                <strong>Criar credenciais no Google Cloud Console.</strong>
+                Acesse <code>console.cloud.google.com</code>, crie um projeto dedicado por sistema (ex.: <code>safra-hub-prod</code>) e gere um <em>OAuth 2.0 Client ID</em> do tipo <strong>Web application</strong>.
+              </li>
+              <li>
+                <strong>Configurar URIs autorizadas.</strong>
+                Liste as <em>JavaScript origins</em> (<code>https://hub.safrairrigacao.com.br</code>) e os <em>redirect URIs</em> (<code>.../auth/google/callback</code>) de cada ambiente (dev, homolog, produção).
+              </li>
+              <li>
+                <strong>Restringir o domínio.</strong>
+                No backend, valide o campo <code>hd</code> (<em>hosted domain</em>) do ID Token retornado e bloqueie qualquer e-mail fora de <code>safrairrigacao.com.br</code>.
+              </li>
+              <li>
+                <strong>Implementar o botão na tela de login.</strong>
+                Use o layout oficial documentado acima — não use o widget padrão do Google. Mantenha o ícone G colorido e o texto exato <code>Entrar com Google</code>.
+              </li>
+              <li>
+                <strong>Tratar a sessão.</strong>
+                Após validar o token, crie a sessão Safra (cookie seguro, <code>HttpOnly</code>) e redirecione para a rota inicial do sistema. Não armazene o token do Google no frontend.
+              </li>
+              <li>
+                <strong>Logout.</strong>
+                O botão "Sair" do header destrói a sessão local. O usuário continua autenticado no Google Workspace — o que é o comportamento esperado.
+              </li>
+            </ol>
+
+            <p class="sample-label" style="margin-top: 1.5rem;">Exemplo · Validação do ID Token no backend (Node.js)</p>
+<pre><code>const { OAuth2Client } = require("google-auth-library");
+const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
+
+async function verifyGoogleLogin(idToken) {
+  const ticket = await client.verifyIdToken({
+    idToken,
+    audience: process.env.GOOGLE_CLIENT_ID,
+  });
+
+  const payload = ticket.getPayload();
+
+  // Bloqueia qualquer e-mail fora do domínio corporativo
+  if (payload.hd !== "safrairrigacao.com.br") {
+    throw new Error("DOMINIO_NAO_AUTORIZADO");
+  }
+
+  return {
+    email: payload.email,
+    name: payload.name,
+    picture: payload.picture,
+  };
+}</code></pre>
+
+            <p class="sample-label">Exemplo · Botão no frontend (React)</p>
+<pre><code>&lt;button className="login-google-btn" onClick={handleGoogleLogin}&gt;
+  &lt;span className="google-g-icon"&gt;
+    &lt;GoogleColoredIcon /&gt;
+  &lt;/span&gt;
+  &lt;span&gt;Entrar com Google&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+          </div>
+
+          <!-- 20.4 SEGURANÇA -->
+          <div class="subsection">
+            <h3>20.4 Segurança e regras</h3>
+            <ul>
+              <li>Validação do domínio <code>hd</code> <strong>sempre no backend</strong>. Não confie em validação só no frontend.</li>
+              <li>Cookies de sessão com <code>HttpOnly</code>, <code>Secure</code> e <code>SameSite=Lax</code>.</li>
+              <li>Expiração de sessão clara: idealmente 8 horas, com renovação silenciosa quando o usuário estiver ativo.</li>
+              <li>Logs de acesso (login, logout, tentativa fora de domínio) registrados para auditoria.</li>
+              <li>Nenhuma tela de login Safra exibe "Criar conta", "Esqueci a senha" ou login alternativo.</li>
+              <li>Sistemas em <code>BETA</code> podem ter restrição extra por grupo do Workspace (ex.: <code>beta-testers@safrairrigacao.com.br</code>).</li>
+              <li>O nome e foto vindos do Google são fonte de verdade para o avatar do header.</li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="section" id="checklist">
+        <div class="section-head">
+          <span class="section-number">21</span>
           <h2>Checklist de Qualidade</h2>
           <p>Nenhum sistema Safra deve subir para produção sem passar por estas verificações.</p>
         </div>
@@ -2083,13 +2403,14 @@ npm install date-fns @tanstack/react-query @tanstack/react-table</code></pre>
             <div class="checkitem"><span class="checkmark">✓</span><span>Botões têm hover, foco, loading e disabled.</span></div>
             <div class="checkitem"><span class="checkmark">✓</span><span>Navegação por teclado funciona, foco está visível e cor não é o único indicador.</span></div>
             <div class="checkitem"><span class="checkmark">✓</span><span>Mensagens não expõem dados sensíveis e ações destrutivas têm confirmação.</span></div>
+            <div class="checkitem"><span class="checkmark">✓</span><span>Login é feito exclusivamente via Google Workspace com restrição de domínio.</span></div>
           </div>
         </div>
       </section>
 
       <section class="section" id="governanca">
         <div class="section-head">
-          <span class="section-number">21</span>
+          <span class="section-number">22</span>
           <h2>Governança</h2>
           <p>O Design System evolui com controle. Sem governança, cada tela vira uma exceção.</p>
         </div>
